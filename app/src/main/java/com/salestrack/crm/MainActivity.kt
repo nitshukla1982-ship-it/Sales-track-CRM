@@ -264,7 +264,7 @@ class MainActivity : Activity() {
         }
         val file = java.io.File(cacheDir, "SalesTrack_Customers.csv")
         file.writeText(csv)
-        val uri = androidx.core.content.FileProvider.getUriForFile(this, "$" + "packageName.provider", file)
+        val uri = androidx.core.content.FileProvider.getUriForFile(this, packageName + ".provider", file)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/csv"; putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
