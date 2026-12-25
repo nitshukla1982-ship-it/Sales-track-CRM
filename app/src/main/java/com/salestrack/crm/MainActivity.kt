@@ -140,9 +140,25 @@ class MainActivity : Activity() {
         gap()
         menuItem("Export customer data", "Share an Excel-compatible CSV report", "⇩") { exportCsv() }
         gap(15)
+        content.addView(label("RECENT CUSTOMERS", 11f, muted, true))
+        gap(6)
+        val recent = rows.take(3)
+        if (recent.isEmpty()) {
+            val empty = card()
+            empty.addView(label("Your pipeline starts here", 15f, ink, true))
+            empty.addView(label("Add your first customer to track every opportunity.", 12f, muted))
+            content.addView(empty)
+        } else recent.forEach { customer ->
+            val item = card()
+            item.addView(label(customer.name, 15f, ink, true))
+            item.addView(label(customer.product.ifBlank { "Product not specified" }, 12f, muted))
+            item.addView(label(customer.status + "  •  " + customer.followUp.ifBlank { "No follow-up date" }, 11f, blue, true))
+            content.addView(item)
+            gap(8)
+        }
         val foot = card()
         foot.addView(label("PRIVATE & LOCAL", 11f, teal, true))
-        foot.addView(label("Your customer records are stored on this phone.", 13f, muted))
+        foot.addView(label("Your customer records are stored on this phone. Export a CSV backup regularly to keep a copy outside the app.", 13f, muted))
         content.addView(foot)
     }
 
